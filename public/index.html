@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fintech Document Engine</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Gemma-powered KYC intelligence</p>
+            <h1>Multimodal Fintech Document Engine</h1>
+          </div>
+          <div class="status-pill" id="modelStatus">Checking model</div>
+        </header>
+
+        <section class="layout">
+          <form class="upload-panel" id="uploadForm">
+            <div class="field">
+              <label for="documentType">Document type</label>
+              <select id="documentType" name="documentType">
+                <option value="auto">Auto detect</option>
+                <option value="aadhaar">Aadhaar</option>
+                <option value="pan">PAN</option>
+                <option value="bank_statement">Bank statement</option>
+                <option value="insurance">Insurance document</option>
+              </select>
+            </div>
+
+            <label class="dropzone" for="document">
+              <input id="document" name="document" type="file" accept=".pdf,.txt,.csv,.json,image/png,image/jpeg,image/webp" required />
+              <span class="drop-icon">+</span>
+              <strong id="fileName">Upload Aadhaar, PAN, bank statement, or insurance doc</strong>
+              <small>PDF, image, TXT, CSV, or JSON up to 12 MB</small>
+            </label>
+
+            <div class="field">
+              <label for="customerHint">Application context</label>
+              <textarea id="customerHint" name="customerHint" rows="4" placeholder="Optional: applicant name, loan product, policy context, or expected income"></textarea>
+            </div>
+
+            <button class="primary-button" type="submit">
+              <span>Analyze document</span>
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+          </form>
+
+          <section class="results-panel" aria-live="polite">
+            <div class="empty-state" id="emptyState">
+              <h2>Upload a document to generate an enterprise review packet.</h2>
+              <p>Extraction, validation, fraud signals, risk scoring, and next actions appear here.</p>
+            </div>
+
+            <div class="results hidden" id="results">
+              <div class="score-row">
+                <div>
+                  <p class="eyebrow">Risk band</p>
+                  <h2 id="riskBand">-</h2>
+                </div>
+                <div class="score-ring" id="riskScore">0</div>
+              </div>
+              <p class="narrative" id="riskNarrative"></p>
+
+              <div class="grid">
+                <section>
+                  <h3>Extracted fields</h3>
+                  <dl id="fieldsList"></dl>
+                </section>
+                <section>
+                  <h3>Validations</h3>
+                  <ul id="validationsList"></ul>
+                </section>
+                <section>
+                  <h3>Fraud signals</h3>
+                  <ul id="fraudList"></ul>
+                </section>
+                <section>
+                  <h3>Recommended actions</h3>
+                  <ul id="actionsList"></ul>
+                </section>
+              </div>
+
+              <footer class="source-line" id="sourceLine"></footer>
+            </div>
+          </section>
+        </section>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
